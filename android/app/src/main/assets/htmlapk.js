@@ -1,0 +1,1 @@
+(function(){ if(window.htmlApk) return; var cbs={}; var n=0;window.htmlApkResolve=function(id,ok){var f=cbs[id]; if(f){delete cbs[id]; f(ok);}};window.htmlApk={ request:function(name){ return new Promise(function(res){ var id="c"+(++n); cbs[id]=res; try{ HtmlApk.request(String(name), id); }catch(e){ res(false); } }); } };})();
