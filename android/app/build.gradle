@@ -2,14 +2,14 @@ plugins {
     id "com.android.application"
 }
 android {
-    namespace "com.kresovast.ai"
+    namespace "com.yourname.myapp"
     compileSdk 34
     defaultConfig {
-        applicationId "com.kresovast.ai"
+        applicationId "com.yourname.myapp"
         minSdk 23
         targetSdk 34
         versionCode 1
-        versionName "1.9"
+        versionName "1.0.0"
     }
     buildTypes {
         release {
