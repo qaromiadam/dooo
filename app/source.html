@@ -1847,7 +1847,7 @@ public class MainActivity extends Activity {
         '      - name: Install Android platform', '        run: |',
         '          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true',
         '          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"',
-        '      - name: Remove leftover old outputs', '        run: rm -rf android/app/build android/app/src/main/assets',
+        '      - name: Remove leftover old outputs', '        run: rm -rf android/app/build',
         '      - name: Check icon and manifest', '        run: test -f android/app/src/main/res/drawable-nodpi/app_icon.png && test -f android/app/src/main/AndroidManifest.xml',
         '      - name: Write app name and ad ID', '        run: |',
         '          mkdir -p android/app/src/main/res/values', '          python3 .github/scripts/make_strings.py',
@@ -1859,7 +1859,7 @@ public class MainActivity extends Activity {
         '        run: |',
         '          APK=$(ls android/app/build/outputs/apk/*/*.apk | head -1)',
         '          ls -l "$APK"',
-        '          unzip -l "$APK" | grep -E "AndroidManifest.xml|resources.arsc|classes.dex"',
+        '          unzip -l "$APK" | grep -E "AndroidManifest.xml|resources.arsc|classes.dex|assets/index.html"',
         '          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK"',
         '      - uses: actions/upload-artifact@v4', '        with:', '          name: app-build', '          path: ' + apk, ''].join(LF);
     }
