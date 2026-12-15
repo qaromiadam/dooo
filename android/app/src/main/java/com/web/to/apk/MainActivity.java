@@ -36,7 +36,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         root = new FrameLayout(this);
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
@@ -149,12 +148,6 @@ public class MainActivity extends Activity {
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-    }
-
     private void showSplash() {
         FrameLayout s = new FrameLayout(this);
         s.setBackgroundColor(Color.parseColor("#0a0f1f"));
@@ -165,7 +158,7 @@ public class MainActivity extends Activity {
         col.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.CENTER_VERTICAL);
         col.addView(icon, new LinearLayout.LayoutParams(dp(96), dp(96)));
         TextView label = new TextView(this);
-        label.setText("Loading...(V2.6)");
+        label.setText("Loading...");
         label.setTextColor(Color.parseColor("#e2e8f0"));
         label.setGravity(Gravity.CENTER);
         col.addView(label, new LinearLayout.LayoutParams(-2, -2));
