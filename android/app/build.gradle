@@ -2,14 +2,14 @@ plugins {
     id "com.android.application"
 }
 android {
-    namespace "com.web.to.apk"
+    namespace "com.webtoapk"
     compileSdk 34
     defaultConfig {
-        applicationId "com.web.to.apk"
+        applicationId "com.webtoapk"
         minSdk 23
         targetSdk 34
-        versionCode 10
-        versionName "2.8"
+        versionCode 1
+        versionName "2.9"
     }
     buildTypes {
         release {
