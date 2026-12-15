@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 view.evaluateJavascript(readAsset("htmlapk.js"), null);
+                if (url.endsWith("index.html")) view.evaluateJavascript(readAsset("welcome.js"), null);
                 hideSplashSoon();
             }
         });
