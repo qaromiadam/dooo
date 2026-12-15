@@ -1855,6 +1855,12 @@ public class MainActivity extends Activity {
         '      - name: Build APK', '        working-directory: android',
         ...(c.build === 'release' ? ['        env:', '          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}', '          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}', '          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}'] : []),
         '        run: gradle ' + task + ' --no-daemon',
+        '      - name: Check APK',
+        '        run: |',
+        '          APK=$(ls android/app/build/outputs/apk/*/*.apk | head -1)',
+        '          ls -l "$APK"',
+        '          unzip -l "$APK" | grep -E "AndroidManifest.xml|resources.arsc|classes.dex"',
+        '          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK"',
         '      - uses: actions/upload-artifact@v4', '        with:', '          name: app-build', '          path: ' + apk, ''].join(LF);
     }
 
@@ -2135,7 +2141,8 @@ public class MainActivity extends Activity {
       [2, 'Asking GitHub to start the build', 3000],
       [3, 'Waiting for GitHub to start the runner', 6000],
       [4, 'Compiling your app (usually a few minutes)', 12000],
-      [5, 'Getting the APK zip', 3000]
+      [5, 'Checking the APK', 2000],
+      [6, 'Getting the APK zip', 3000]
     ];
     // Waits in short steps so a Cancel press takes effect quickly.
     async function fakeWait(ms) {
@@ -2163,7 +2170,7 @@ public class MainActivity extends Activity {
           if (i === 0) files = await makeProject();
           await fakeWait(ms);
         }
-        setStep(5, 'done');
+        setStep(6, 'done');
         files['README.txt'] = 'Looks like you were bamboozled! What, you expected a working secret easter egg APK? Hell nah. No, delete this zip. It has no real use for your life.\n';
         jobState.url = URL.createObjectURL(makeZip(files));
         jobState.name = 'webapp-project.zip';
@@ -2195,7 +2202,7 @@ public class MainActivity extends Activity {
       };
       return s;
     }
-    const BUILD_STEPS = ['Removing leftover old outputs', 'Send files', 'Start build', 'Runner starts', 'Build APK', 'Download'];
+    const BUILD_STEPS = ['Removing leftover old outputs', 'Send files', 'Start build', 'Runner starts', 'Build APK', 'Check APK', 'Download'];
                 function setStep(i, st, d) {
       if (!jobState.steps) return;
       for (let k = 0; k < i; k++) if (jobState.steps[k].s === 'active') { jobState.steps[k].s = 'done'; jobState.freshIdx = k; }
@@ -2303,7 +2310,10 @@ public class MainActivity extends Activity {
         if (run.conclusion !== 'success') throw new Error('Build failed (' + run.conclusion + '). Open the repo Actions tab to see the error.');
         setStep(4, 'done');
 
-        setStep(5, 'active', 'Getting the APK zip');
+        setStep(5, 'active', 'Checking the APK');
+        setStep(5, 'done');
+
+        setStep(6, 'active', 'Getting the APK zip');
         const a = await (await fetch(base + '/actions/runs/' + run.id + '/artifacts', { headers: H })).json();
         const art = a.artifacts && a.artifacts[0];
         if (!art) throw new Error('No build file found.');
@@ -2312,7 +2322,7 @@ public class MainActivity extends Activity {
         const url = URL.createObjectURL(await z.blob());
         jobState.url = url;
         jobState.name = 'app-build.zip';
-        setStep(5, 'done');
+        setStep(6, 'done');
         stopSpin();
         say('Build finished.');
       } catch (err) {
