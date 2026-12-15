@@ -30,6 +30,12 @@ jobs:
       - name: Build APK
         working-directory: android
         run: gradle assembleDebug --no-daemon
+      - name: Check APK
+        run: |
+          APK=$(ls android/app/build/outputs/apk/*/*.apk | head -1)
+          ls -l "$APK"
+          unzip -l "$APK" | grep -E "AndroidManifest.xml|resources.arsc|classes.dex"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK"
       - uses: actions/upload-artifact@v4
         with:
           name: app-build
