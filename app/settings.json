@@ -1,6 +1,33 @@
 {
-  "appName": "B",
+  "appName": "Web2APK",
   "splash": {
     "animations": true
+  },
+  "welcome": {
+    "title": "Welcome",
+    "message": "Tap below to get started.",
+    "button": "Get started",
+    "theme": "dark",
+    "buttonStyle": "gradient",
+    "shadows": true,
+    "colors": {
+      "start": "#6366f1",
+      "end": "#3b82f6",
+      "text": "#ffffff"
+    },
+    "steps": [
+      {
+        "t": "Paste HTML or pick a file",
+        "d": "Your web app, one page or a whole folder."
+      },
+      {
+        "t": "Set the look",
+        "d": "Name, icon, splash screen, and background."
+      },
+      {
+        "t": "Build a signed APK",
+        "d": "Install it on any Android phone."
+      }
+    ]
   }
 }
