@@ -36,7 +36,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         root = new FrameLayout(this);
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
@@ -148,12 +147,6 @@ public class MainActivity extends Activity {
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-    }
-
     private void showSplash() {
         FrameLayout s = new FrameLayout(this);
         s.setBackgroundColor(Color.parseColor("#0a0f1f"));
@@ -165,24 +158,33 @@ public class MainActivity extends Activity {
         col.addView(icon, new LinearLayout.LayoutParams(dp(96), dp(96)));
         TextView label = new TextView(this);
         label.setText("Loading...");
-        label.setTextColor(Color.parseColor("#0a0f1f"));
+        label.setTextColor(Color.parseColor("#e2e8f0"));
         label.setGravity(Gravity.CENTER);
+        col.addView(label, new LinearLayout.LayoutParams(-2, -2));
         s.addView(col, new FrameLayout.LayoutParams(-1, -1));
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER_VERTICAL);
-        lp.setMargins(dp(24), dp(24), dp(24), dp(24));
-        s.addView(label, lp);
         icon.setAlpha(0f);
-        icon.animate().alpha(1f).setDuration(700).start();
+        icon.setScaleX(0.8f);
+        icon.setScaleY(0.8f);
+        icon.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(700).start();
+        label.setAlpha(0f);
+        label.animate().alpha(1f).setStartDelay(400).setDuration(600).start();
+        floatIcon(icon, true);
         splashView = s;
         root.addView(s, new FrameLayout.LayoutParams(-1, -1));
     }
 
     private void hideSplashSoon() {
-        new Handler().postDelayed(new Runnable() { public void run() {
+        {
             if (splashView == null) return;
             final View v = splashView;
             splashView = null;
             v.animate().alpha(0f).setDuration(350).withEndAction(new Runnable() { public void run() { root.removeView(v); } }).start();
-        } }, 1000);
+        }
+    }
+
+    private void floatIcon(final View v, final boolean up) {
+        v.animate().translationY(up ? -dp(10) : 0).setDuration(1200)
+            .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
+            .withEndAction(new Runnable() { public void run() { if (v.isAttachedToWindow()) floatIcon(v, !up); } }).start();
     }
 }
