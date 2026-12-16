@@ -1,11 +1,11 @@
 {
-  "appName": "Web2APK",
+  "appName": "space music generator",
   "splash": {
     "animations": true
   },
   "welcome": {
     "title": "Welcome",
-    "message": "Tap below to get started.",
+    "message": "see steps below, then start",
     "button": "Get started",
     "theme": "dark",
     "buttonStyle": "gradient",
@@ -17,16 +17,16 @@
     },
     "steps": [
       {
-        "t": "Paste HTML or pick a file",
-        "d": "Your web app, one page or a whole folder."
+        "t": "choose how you generate the music",
+        "d": "choose sound universe, instrument color, groove, loop length, tempo, note density, and output level"
       },
       {
-        "t": "Set the look",
-        "d": "Name, icon, splash screen, and background."
+        "t": "Hear and adujst your sound",
+        "d": "click play, regenerate, or shuffle"
       },
       {
-        "t": "Build a signed APK",
-        "d": "Install it on any Android phone."
+        "t": "download your music as .Wav",
+        "d": "click download button"
       }
     ]
   }
