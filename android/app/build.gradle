@@ -2,14 +2,14 @@ plugins {
     id "com.android.application"
 }
 android {
-    namespace "com.webtoapk"
+    namespace "com.space.music.generator"
     compileSdk 34
     defaultConfig {
-        applicationId "com.webtoapk"
+        applicationId "com.space.music.generator"
         minSdk 23
         targetSdk 34
         versionCode 1
-        versionName "2.9"
+        versionName "1.0.0"
     }
     buildTypes {
         release {
